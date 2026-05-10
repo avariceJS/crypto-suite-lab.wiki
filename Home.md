@@ -212,19 +212,35 @@ flowchart TB
 
 | Период | Содержание работ |
 |--------|------------------|
-| Неделя 1 | Репозиторий GitHub, структура CMake, черновик Wiki, диаграммы *(Следников А., Кемплинг Е.)* |
+| Неделя 1 | Репозиторий GitHub, структура CMake, Wiki, диаграммы *(Следников А., Кемплинг Е.)* |
 | Неделя 2 | Сервер: TCP, протокол JSON, SQLite-синглтон, авторизация *(Следников А., Кемплинг Е.)* |
 | Неделя 3 | Клиент Qt, синглтон сетевого слоя, вкладки функций *(Следников А., Кемплинг Е.)* |
 | Неделя 4 | Docker, роли admin/user, админ-таблицы, UnitTest (`tests/`) *(Следников А., Кемплинг Е.)* |
 | Неделя 5 | Doxygen, тест-план и тест-кейсы, доработка документации *(Следников А., Кемплинг Е.)* |
 
-Отредактируйте даты и формулировки под фактический календарь сдачи вашего учебного заведения.
-
 ---
 
-## Архитектура (рисунок из репозитория)
+## Архитектура
 
-![Архитектура](https://raw.githubusercontent.com/avariceJS/crypto-suite-lab/main/docs/uml/architecture.png)
+![Архитектура](https://raw.githubusercontent.com/avariceJS/crypto-suite-lab/main/docs/uml/architecture.svg)
+
+```mermaid
+flowchart LR
+    subgraph client["Хост клиента"]
+        UI[pd_client Qt Widgets]
+        CC[ClientCore singleton]
+        UI --> CC
+    end
+    subgraph server["Хост сервера"]
+        SR[pd_server]
+        TS[QTcpServer]
+        CH[ClientHandler]
+        DB[(Database singleton)]
+        SQL[(SQLite)]
+        SR --> TS --> CH --> DB --> SQL
+    end
+    CC <-->|"TCP JSON, порт 5555"| TS
+```
 
 ---
 
