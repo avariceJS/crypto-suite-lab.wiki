@@ -222,7 +222,6 @@ flowchart TB
 
 ## Архитектура
 
-![Архитектура](https://raw.githubusercontent.com/avariceJS/crypto-suite-lab/main/docs/uml/architecture.svg)
 
 ```mermaid
 flowchart LR
